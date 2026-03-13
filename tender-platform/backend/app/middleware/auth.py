@@ -1,3 +1,8 @@
+# Compatibility wrapper for legacy code expecting require_permission
+def require_permission(roles):
+    if isinstance(roles, list):
+        return require_role(*roles)
+    return require_role(roles)
 """
 Keycloak JWT authentication middleware.
 Validates Bearer tokens against Keycloak's JWKS endpoint.

@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import structlog
 
 from app.database import engine, Base
-from app.routers import auth, documents, tenders, fields, exports
+from app.routers import auth, documents, tenders, fields, exports, approvals
 
 log = structlog.get_logger()
 
@@ -51,6 +51,7 @@ app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Auth"])
 app.include_router(documents.router, prefix="/api/v1/documents",  tags=["Documents"])
 app.include_router(tenders.router,   prefix="/api/v1/tenders",    tags=["Tenders"])
 app.include_router(fields.router,    prefix="/api/v1/tenders",    tags=["Fields"])
+app.include_router(approvals.router)
 app.include_router(exports.router,   prefix="/api/v1/tenders",    tags=["Exports"])
 
 

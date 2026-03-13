@@ -58,6 +58,26 @@ class User(Base):
     name:        Mapped[str]       = mapped_column(String(255), nullable=False)
     role:        Mapped[UserRole]  = mapped_column(SAEnum(UserRole, name="user_role"), nullable=False, default=UserRole.reviewer)
     is_active:   Mapped[bool]      = mapped_column(Boolean, default=True)
+
+
+# --- Approval model for Sprint 6 ---
+import uuid as uuid_lib
+from sqlalchemy import Column, String, Integer, Text, ForeignKey, TIMESTAMP
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.sql import func
+
+class Approval(Base):
+    __tablename__ = "approvals"
+
+    id             = Column(UUID(as_uuid=True), primary_key=True, default=uuid_lib.uuid4)
+    tender_id      = Column(UUID(as_uuid=True), ForeignKey("tenders.id", ondelete="CASCADE"), nullable=False)
+    submitted_by   = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
+    submitted_at   = Column(TIMESTAMP(timezone=True), server_default=func.now(), nullable=False)
+    reviewed_by    = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
+    reviewed_at    = Column(TIMESTAMP(timezone=True), nullable=True)
+    decision       = Column(String(20), nullable=True)   # APPROVED | REJECTED
+    rejection_note = Column(Text, nullable=True)
+    version        = Column(Integer, nullable=False, default=1)
     created_at:  Mapped[datetime]  = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     tenders:    Mapped[List["Tender"]]   = relationship("Tender", back_populates="uploader")
