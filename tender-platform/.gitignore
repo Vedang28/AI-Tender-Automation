@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+.next/
+.turbo/
+dist/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker volumes (local data)
+postgres_data/
+minio_data/
+chroma_data/
+ollama_data/
+
+# ChromaDB
+.chroma/
+chroma/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Alembic (keep versions, ignore pyc)
+migrations/__pycache__/
+
+# Model downloads
+*.bin
+*.gguf
+*.ggml
+
+# Test artifacts
+.pytest_cache/
+junit.xml
+
+# MinIO local data
+minio_local/

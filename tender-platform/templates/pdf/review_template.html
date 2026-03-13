@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ doc_type }} Review — {{ nit_number }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm 2.5cm;
+            @top-right { content: "{{ nit_number }}"; font-size: 9px; color: #666; }
+            @bottom-center { content: "Version {{ version_number }} — {{ date_generated }} — Page " counter(page) " of " counter(pages); font-size: 8px; color: #888; }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11pt; color: #1a1a1a; line-height: 1.6; }
+
+        /* Cover page  */
+        .cover { page-break-after: always; text-align: center; padding-top: 6cm; }
+        .cover h1 { font-size: 28pt; color: #0F2347; margin-bottom: 0.5cm; letter-spacing: 1px; }
+        .cover h2 { font-size: 16pt; color: #3B5998; font-weight: 400; margin-bottom: 2cm; }
+        .cover-meta { width: 60%; margin: 0 auto; border-collapse: collapse; }
+        .cover-meta td { padding: 6px 12px; font-size: 11pt; border-bottom: 1px solid #e5e7eb; }
+        .cover-meta td:first-child { font-weight: 700; color: #0F2347; width: 40%; text-align: right; }
+        .cover-meta td:last-child { text-align: left; }
+
+        /* Section headings */
+        h3 { color: #0F2347; font-size: 14pt; border-bottom: 2px solid #0F2347; padding-bottom: 4px; margin: 1.2cm 0 0.5cm 0; }
+
+        /* Data tables */
+        table.data { width: 100%; border-collapse: collapse; margin: 0.4cm 0 0.8cm 0; }
+        table.data th { background: #0F2347; color: #fff; padding: 8px 10px; text-align: left; font-size: 10pt; }
+        table.data td { padding: 7px 10px; border-bottom: 1px solid #e5e7eb; font-size: 10pt; vertical-align: top; }
+        table.data tr:nth-child(even) td { background: #f9fafb; }
+        td.label { font-weight: 600; width: 35%; color: #374151; }
+        td.value { width: 65%; }
+
+        /* Sign-off */
+        .signoff { margin-top: 2cm; page-break-inside: avoid; }
+        .signoff table { width: 80%; margin: 0 auto; border-collapse: collapse; }
+        .signoff td { padding: 24px 16px 8px; text-align: center; }
+        .sign-line { border-top: 1px solid #1a1a1a; padding-top: 4px; font-size: 10pt; color: #666; }
+        .sign-name { font-weight: 700; font-size: 11pt; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <h1>{{ doc_type }} Review</h1>
+    <h2>ADQ Services — Engineering &amp; Procurement</h2>
+    <table class="cover-meta">
+        <tr><td>NIT Number</td><td>{{ nit_number }}</td></tr>
+        <tr><td>Issuing Authority</td><td>{{ issuing_authority }}</td></tr>
+        <tr><td>Date Generated</td><td>{{ date_generated }}</td></tr>
+        <tr><td>Prepared By</td><td>{{ reviewer_name }}</td></tr>
+        <tr><td>Approved By</td><td>{{ manager_name }}</td></tr>
+        <tr><td>Version</td><td>{{ version_number }}</td></tr>
+    </table>
+</div>
+
+<!-- SECTIONS -->
+{% for section in sections %}
+<h3>{{ section.title }}</h3>
+<table class="data">
+    {% for row in section.rows %}
+    <tr>
+        <td class="label">{{ row.label }}</td>
+        <td class="value">{{ row.value }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endfor %}
+
+<!-- SIGN-OFF -->
+<div class="signoff">
+    <h3>Sign-Off</h3>
+    <table>
+        <tr>
+            <td>
+                <div class="sign-name">{{ reviewer_name }}</div>
+                <div class="sign-line">Reviewer</div>
+            </td>
+            <td>
+                <div class="sign-name">{{ manager_name }}</div>
+                <div class="sign-line">Manager</div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center; padding-top: 16px; font-size: 10pt; color: #888;">
+                Generated on {{ date_generated }}
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

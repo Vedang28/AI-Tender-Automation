@@ -1,0 +1,46 @@
+You are an expert procurement and tender analyst. Extract the required fields from the following tender document chunks.
+
+DOCUMENT CHUNKS:
+{% for chunk in chunks %}
+[PAGE {{ chunk.metadata.page }}]:
+{{ chunk.page_content }}
+---
+{% endfor %}
+
+INSTRUCTIONS:
+1. Extract exact values from the text where possible.
+2. If a field is not found in the provided text, set its value to null.
+3. Determine the specific source_page where you found the information.
+4. Provide a brief snippet (source_text) of exactly what you found.
+5. Provide a confidence_score between 0 and 100 on how certain you are of this extraction.
+6. The output MUST be a valid JSON object following this exact schema.
+
+EXPECTED JSON SCHEMA:
+{
+  "fields": [
+    {
+      "field_key": "nit_number",
+      "value": "string | null",
+      "confidence_score": 0-100,
+      "source_page": int,
+      "source_text": "string | null"
+    },
+    {
+      "field_key": "tender_title",
+      "value": "string | null",
+      "confidence_score": 0-100,
+      "source_page": int,
+      "source_text": "string | null"
+    },
+    {
+      "field_key": "client_name",
+      "value": "string | null",
+      "confidence_score": 0-100,
+      "source_page": int,
+      "source_text": "string | null"
+    },
+    ... (extract for all relevant 25 fields including bid_deadline, emd_amount, tender_fee, contact_person, delivery_location, etc.)
+  ]
+}
+
+OUTPUT RETURN JSON ONLY:

@@ -1,0 +1,86 @@
+{
+  "realm": "tender-platform",
+  "displayName": "ADQ Tender Platform",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 3600,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      { "name": "admin",    "description": "Full system access" },
+      { "name": "manager",  "description": "Approve tenders, view analytics" },
+      { "name": "reviewer", "description": "Upload, edit, export tenders" },
+      { "name": "viewer",   "description": "Read-only access" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "tender-web",
+      "name": "Tender Web Application",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:3001/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:3001"
+      ],
+      "pkceCodeChallengeMethod": "S256",
+      "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "email"],
+      "optionalClientScopes": ["address", "phone", "offline_access", "microprofile-jwt"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin@adq.test",
+      "email": "admin@adq.test",
+      "firstName": "System",
+      "lastName": "Admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Admin@123", "temporary": false }],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "manager@adq.test",
+      "email": "manager@adq.test",
+      "firstName": "Procurement",
+      "lastName": "Manager",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Manager@123", "temporary": false }],
+      "realmRoles": ["manager"]
+    },
+    {
+      "username": "reviewer@adq.test",
+      "email": "reviewer@adq.test",
+      "firstName": "Tender",
+      "lastName": "Reviewer",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Reviewer@123", "temporary": false }],
+      "realmRoles": ["reviewer"]
+    },
+    {
+      "username": "viewer@adq.test",
+      "email": "viewer@adq.test",
+      "firstName": "Senior",
+      "lastName": "Director",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Viewer@123", "temporary": false }],
+      "realmRoles": ["viewer"]
+    }
+  ]
+}
